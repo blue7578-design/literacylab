@@ -16,7 +16,7 @@ function save(){try{localStorage.setItem(key,JSON.stringify(record))}catch(e){}}
 function cancelTimer(){if(memoryTimer!==null){clearTimeout(memoryTimer);memoryTimer=null}}
 // Approved v0.8.1 navigation design. Game names are not used as topic titles.
 function navPicture(id,cls){return '<span class="picture '+cls+'" style="--picture:url('+ART[id]+')" aria-hidden="true"></span>'}
-function navHeader(){return '<header class="appbar"><div class="brand"><span class="brand-icon" aria-hidden="true"><i></i></span>문해력을 키워요</div><div class="nav-end"><button class="nav-button" data-records>▤ 나의 탐구 기록</button></div></header>'}
+function navHeader(){return '<header class="appbar"><a class="brand" href="index.html" aria-label="문해력을 키워요 메인 홈"><span class="brand-icon" aria-hidden="true"><i></i></span>문해력을 키워요</a><div class="nav-end"><button class="nav-button" data-records>▤ 나의 탐구 기록</button></div></header>'}
 function navWrap(body){app.className='app navigation-mode';app.innerHTML='<div class="design-nav" data-theme="vocab">'+navHeader()+body+'</div>'}
 function home(){cancelTimer();room=null;q=null;screen='home';
  navWrap('<div class="crumb"><span>낱말 정원</span></div><section class="hero garden-hero"><div class="hero-copy"><div class="kicker">어휘력</div><h1>낱말 정원</h1><p>낱말의 뜻과 관계를 알아봐요.</p></div><div class="banner-art garden-panorama" style="background-image:url('+ART['vocab-banner']+')"></div></section><div class="sectiontop"><h2>탐구할 주제를 골라요</h2><span>8개 주제 · '+Object.keys(DATA).length+'문항</span></div><div class="topic-grid">'+rooms.map(r=>'<button class="topic demo-topic '+(doneRoom(r)?'done':'')+'" data-room="'+r.id+'"><div class="topic-main">'+navPicture(r.art,'topic-picture')+'<div class="topic-copy"><h3 class="topic-title">'+esc(r.topic)+'</h3><p>'+esc(r.desc)+'</p><span class="topic-caption">'+r.ids.length+'문항 · '+completed(r.ids)+'개 완료</span></div></div><div class="topic-stages">'+levelNames.map((n,i)=>'<span class="'+(completed(levelIds(r,i+1))===levelIds(r,i+1).length?'stage-done':'')+'">'+n+'</span>').join('')+'</div></button>').join('')+'</div>')
@@ -338,5 +338,4 @@ document.addEventListener('pointercancel',()=>{dragState=null;drawLines()});
 document.addEventListener('click',e=>{if(Date.now()<blockClickUntil&&e.target.closest('button[data-link-left],button[data-link-right],button[data-fill-word],button[data-fill-target],button[data-sort-word],button[data-sort-target],button[data-seq-word],button[data-seq-slot]')){e.stopImmediatePropagation();e.preventDefault()}},true);
 if(typeof window!=='undefined'){window.addEventListener('resize',()=>drawLines());if(document.fonts)document.fonts.ready.then(()=>drawLines())}
 
-home();
-
+if(typeof location!=='undefined'&&location.hash==='#records')recordsHome();else home();
