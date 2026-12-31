@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>뚝딱뚝딱 발명 공방 · 문해력 놀이터</title>
+<link rel="stylesheet" href="assets/invention.css?v=35">
+<link rel="stylesheet" href="assets/rewards.css?v=36">
+<link rel="stylesheet" href="assets/profile.css?v=38">
+<script src="assets/profile-engine.js?v=38"></script>
+<script src="assets/profile.js?v=38"></script>
+<script src="assets/reward-data.js?v=36" defer></script>
+<script src="assets/reward-engine.js?v=36" defer></script>
+<script src="assets/rewards.js?v=38" defer></script>
+<script src="assets/invention-data.js?v=34" defer></script>
+<script src="assets/invention-engine.js?v=19" defer></script>
+<script src="assets/invention.js?v=38" defer></script>
+</head><body>
+<main class="app">
+ <header class="top"><button type="button" class="brand game-home" data-action="levels" title="놀이 홈으로 돌아가기">뚝딱뚝딱 발명 공방</button><div id="invent-top" class="top-actions"><a class="top-link" href="./">놀이터 홈</a></div></header>
+ <div id="invent-screen">
+  <section class="hero"><div class="hero-copy"><div class="kicker">읽고 조립하는 발명 놀이</div><h1>뚝딱뚝딱 발명 공방</h1><p>설명서를 읽고 부품을 조립해요.<br>나만의 작은 기계를 만들어 작동시켜 봐요.</p></div></section>
+  <section class="how" role="status"><h2>놀이를 준비하고 있어요.</h2><p>화면이 계속 이 상태라면 <a href="invention.html?v=1">다시 열기</a>를 눌러 주세요.</p></section>
+ </div>
+ <noscript>게임을 하려면 자바스크립트를 허용해 주세요.</noscript>
+</main>
+<dialog id="invent-result" aria-labelledby="invent-result-title">
+ <div class="result-image" aria-hidden="true"></div>
+ <h2 id="invent-result-title">발명 성공!</h2><p id="invent-result-message"></p>
+ <div class="result-actions"><button class="secondary" data-action="review">조립판 보기</button><button class="secondary" data-action="levels">단계 선택</button><button class="primary" data-action="next" id="invent-next">다음 미션</button></div>
+</dialog>
+</body></html>

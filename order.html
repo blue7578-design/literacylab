@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주문이 밀렸어요! · 문해력 놀이터</title>
+<link rel="stylesheet" href="assets/order.css?v=35">
+<link rel="stylesheet" href="assets/rewards.css?v=36">
+<link rel="stylesheet" href="assets/profile.css?v=38">
+<script src="assets/profile-engine.js?v=38"></script>
+<script src="assets/profile.js?v=38"></script>
+<script src="assets/reward-data.js?v=36" defer></script>
+<script src="assets/reward-engine.js?v=36" defer></script>
+<script src="assets/rewards.js?v=38" defer></script>
+<script src="assets/order-data.js?v=6" defer></script>
+<script src="assets/order-engine.js?v=6" defer></script>
+<script src="assets/order.js?v=38" defer></script>
+</head>
+<body>
+<main class="app" id="app">
+ <header class="top"><button type="button" class="brand game-home" data-action="levels" title="놀이 홈으로 돌아가기">주문이 밀렸어요!</button><div id="top-actions" class="top-actions"></div></header>
+ <div id="screen"><section class="hero"><div class="hero-copy"><div class="kicker">읽고 만드는 요리 놀이</div><h1>주문이 밀렸어요!</h1><p>손님의 주문을 꼼꼼히 읽고<br>맛있는 샌드위치와 음료를 만들어요.</p></div></section><section class="how" role="status"><h2>놀이를 준비하고 있어요.</h2><p>화면이 계속 이 상태라면 <a href="order.html?v=4">다시 열기</a>를 눌러 주세요. <a href="./">놀이터 홈으로 돌아가기</a></p></section></div>
+ <noscript>게임을 하려면 자바스크립트를 허용해 주세요.</noscript>
+</main>
+<dialog id="result" aria-labelledby="result-title">
+ <div class="result-art" aria-hidden="true"><span class="food-art" style="--x:0%;--y:0%"></span><span class="food-art" style="--x:66.6667%;--y:50%"></span><span class="food-art" style="--x:0%;--y:100%"></span></div>
+ <h2 id="result-title">주문 완성!</h2><p id="result-message"></p>
+ <div class="result-actions"><button data-action="levels" class="secondary">단계 선택</button><button data-action="next" class="primary" id="next-button">다음 미션</button></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사건 수첩 · 문해력 놀이터</title>
+<link rel="stylesheet" href="assets/case.css?v=35">
+<link rel="stylesheet" href="assets/rewards.css?v=36">
+<link rel="stylesheet" href="assets/profile.css?v=38">
+<script src="assets/profile-engine.js?v=38"></script>
+<script src="assets/profile.js?v=38"></script>
+<script src="assets/reward-data.js?v=36" defer></script>
+<script src="assets/reward-engine.js?v=36" defer></script>
+<script src="assets/rewards.js?v=38" defer></script>
+<script src="assets/case-data.js?v=34" defer></script><script src="assets/case-engine.js?v=4" defer></script><script src="assets/case.js?v=38" defer></script>
+</head><body><main class="app">
+<header class="top"><button type="button" class="brand game-home" data-action="levels" title="놀이 홈으로 돌아가기">사건 수첩</button><div id="case-top" class="top-actions"><a class="top-link" href="./">놀이터 홈</a></div></header>
+<div id="case-screen"><section class="hero"><div class="hero-copy"><div class="kicker">읽고 추리하는 조사 놀이</div><h1>사건 수첩</h1><p>흩어진 기록과 단서를 모아요.<br>확실한 근거를 찾아 사건을 해결해요.</p></div></section><section class="how" role="status"><h2>놀이를 준비하고 있어요.</h2><p>화면이 그대로라면 <a href="case.html?v=3">다시 열기</a>를 눌러 주세요.</p></section></div>
+<noscript>게임을 하려면 자바스크립트를 허용해 주세요.</noscript>
+</main>
+<dialog id="case-brief-dialog" class="commission-dialog" aria-labelledby="case-brief-heading">
+  <div class="commission-kicker">사건 의뢰서</div>
+  <div class="commission-title">
+    <img id="case-brief-art" src="assets/case-art/magnifier.webp" alt="">
+    <div><h2 id="case-brief-heading"></h2><div class="commission-client"><span>의뢰인</span> <strong id="case-brief-client"></strong></div></div>
+  </div>
+  <div class="commission-paper">
+    <h3>사건 개요</h3>
+    <p id="case-brief-story"></p>
+    <section class="commission-quote"><h3>의뢰 내용</h3><p id="case-brief-request"></p></section>
+  </div>
+  <div class="commission-goal"><h3>해결할 사건</h3><p id="case-brief-question"></p></div>
+  <div class="result-actions commission-actions"><button class="secondary" data-action="levels">단계 선택</button><button class="primary" id="case-brief-start" data-action="start-investigation" autofocus>조사 시작</button></div>
+</dialog>
+<dialog id="case-result" aria-labelledby="case-result-title"><img class="result-art" src="assets/case-art/magnifier.webp" alt=""><h2 id="case-result-title">사건 해결!</h2><p id="case-answer"></p><div class="result-actions"><button class="secondary" data-action="review">수첩 다시 보기</button><button class="secondary" data-action="levels">단계 선택</button><button class="primary" id="case-next" data-action="next">다음 미션</button></div></dialog>
+</body></html>
